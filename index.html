@@ -1,620 +1,536 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PC-BUILD MASTER | Сборка ПК на заказ</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #263349;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --green: #22c55e;
-      --tg: #0ea5e9;
-      --avito: #a855f7;
-      --danger: #ef4444;
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-2: #182032;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #4f8cff;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+      --warn: #f59e0b;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #16223a, var(--bg) 55%);
       color: var(--text);
       line-height: 1.5;
     }
-
-    a { text-decoration: none; color: inherit; }
-
-    /* Шапка сайта */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
     header {
-      background: rgba(15, 23, 42, 0.95);
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 23, 0.82);
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
     }
-    .nav-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0; flex-wrap: wrap;
     }
-    .logo {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-    }
-    .logo span { color: var(--text); }
-    .nav-links { display: flex; gap: 20px; font-size: 15px; color: var(--muted); }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
     .nav-links a:hover { color: var(--text); }
-
-    .header-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .btn-sm {
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.2s;
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); text-decoration: none;
+      font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.15s ease;
     }
-    .btn-phone { background: var(--card); border: 1px solid var(--border); }
-    .btn-wa { background: var(--green); color: #052e16; }
-    .btn-avito { background: linear-gradient(135deg, #3b82f6, #9333ea); color: #fff; }
-    .btn-sm:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.22); }
+    .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
+    .btn-green { background: var(--accent-2); border-color: transparent; color: #06130b; }
 
-    /* Основной контейнер */
-    .container { max-width: 1240px; margin: 0 auto; padding: 30px 20px 60px; }
-    h1, h2 { font-size: 24px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+    section { padding: 36px 0; }
+    h1, h2, h3 { margin: 0 0 12px; }
+    .subtitle { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
 
-    /* Сетка конфигуратора */
-    .config-layout {
-      display: grid;
-      grid-template-columns: 1fr 370px;
-      gap: 24px;
-      align-items: start;
+    .presets-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
     }
-    @media (max-width: 960px) {
-      .config-layout { grid-template-columns: 1fr; }
+    .preset-btn {
+      padding: 10px 16px; border-radius: 10px;
+      border: 1px solid rgba(79, 140, 255, 0.35);
+      background: rgba(79, 140, 255, 0.12);
+      color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer;
     }
+    .preset-btn:hover { background: rgba(79, 140, 255, 0.24); }
 
+    .configurator-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 920px) {
+      .configurator-grid { grid-template-columns: 1fr; }
+    }
     .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 640px) {
       .parts-grid { grid-template-columns: 1fr; }
     }
-
     .part-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
     }
-    .part-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 600;
+    .part-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 8px; font-size: 13px; color: var(--muted);
     }
-    .part-price {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 15px;
-    }
+    .part-price { color: var(--accent); font-weight: 700; font-size: 14px; }
     select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 14px;
-      outline: none;
-      cursor: pointer;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      font-size: 14px; outline: none;
     }
-    select:focus { border-color: var(--accent); }
+    .part-desc { font-size: 12px; color: var(--muted); margin-top: 8px; }
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      width: fit-content;
+      display: inline-block; margin-top: 6px; padding: 2px 8px;
+      border-radius: 999px; font-size: 11px;
+      background: rgba(79, 140, 255, 0.16); color: #9ec0ff;
     }
 
-    /* Правая панель итога */
     .summary-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      position: sticky;
-      top: 84px;
+      position: sticky; top: 76px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
     }
-    .summary-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-    .total-price {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 12px 0;
-    }
-    .summary-stats {
-      border-top: 1px solid var(--border);
+    .total-price { font-size: 32px; font-weight: 800; color: #fff; margin: 8px 0 14px; }
+    .meta-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 14px; color: var(--muted); padding: 6px 0;
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
     }
-    .stat-row { display: flex; justify-content: space-between; }
-    .stat-row span:first-child { color: var(--muted); }
-    .warning-box {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--danger);
-      color: #fca5a5;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
+    .compat-note {
+      margin: 12px 0 16px; padding: 10px 12px; border-radius: 10px;
+      font-size: 13px; background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d;
     }
+    .summary-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 
-    .action-buttons { display: flex; flex-direction: column; gap: 10px; }
-    .btn-block {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      display: block;
-      transition: 0.2s;
-    }
-    .btn-block:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-block.wa { background: var(--green); color: #052e16; }
-    .btn-block.tg { background: var(--tg); color: #fff; }
-    .btn-block.avito { background: linear-gradient(135deg, #3b82f6, #9333ea); color: #fff; }
-    .btn-block.call { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
-
-    .copy-notice {
-      font-size: 12px;
-      color: var(--green);
-      text-align: center;
-      margin-top: 6px;
-      min-height: 18px;
-    }
-
-    /* Портфолио */
-    .section-portfolio { margin-top: 60px; }
     .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
     }
-    .build-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+    @media (max-width: 820px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
     }
-    .build-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background: #0b1120;
+    .portfolio-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
     }
-    .build-info { padding: 16px; }
-    .build-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .build-specs { font-size: 14px; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
-    .build-desc { font-size: 13px; color: var(--muted); }
-
-    /* Подвал */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
+    .portfolio-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .portfolio-body { padding: 14px; }
+    .contacts-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: #16a34a; color: #fff; padding: 12px 16px;
+      border-radius: 10px; font-weight: 600; display: none;
     }
   </style>
 </head>
 <body>
-
-<script>
-  // =========================================================================
-  // 1. ВАШИ КОНТАКТЫ И НАСТРОЙКИ САЙТА (ЗАМЕНИТЕ НА СВОИ ДАННЫЕ)
-  // =========================================================================
-  const SITE_CONFIG = {
-    brandName: "PC-BUILD",
-    brandAccent: "MASTER",
-    phoneDisplay: "+7 (991) 323-16-53",   // Как номер отображается на сайте
-    phoneRaw: "+79913231653",             // Номер для звонка (без пробелов и скобок)
-    whatsappNumber: "79913231653",        // Номер WhatsApp (только цифры, начиная с 7)
-    telegramUsername: "ADNem0",    // Ваш ник в Telegram БЕЗ символа @
-    avitoUrl: "https://www.avito.ru/brands/2ab523e169058285b48f5085296f5ccc/all/tovary_dlya_kompyutera?page_from=from_item_card&iid=8578320749&sellerId=e94cfaf2c81357bd1c1eead73265a4bc",    // Вставьте прямую ссылку на ваш профиль Авито
-    avitoRating: "5.0",
-    assemblyCostText: "500 ₽"         // Стоимость сборки (например: "Бесплатно" или "3 000 ₽")
-  };
-
-  // =========================================================================
-  // 2. КОМПЛЕКТУЮЩИЕ И ЦЕНЫ (МОЖНО МЕНЯТЬ НАЗВАНИЯ, ЦЕНЫ И ДОБАВЛЯТЬ НОВЫЕ)
-  // =========================================================================
-  const PC_PARTS = {
-    cpu: [
-      { id: "i5_13400f", name: "Intel Core i5-13400F (LGA1700)", socket: "LGA1700", tdp: 65, price: 16200 },
-      { id: "i5_12400f", name: "Intel Core i5-12400F (LGA1700)", socket: "LGA1700", tdp: 65, price: 11800 },
-      { id: "i7_14700kf", name: "Intel Core i7-14700KF (LGA1700)", socket: "LGA1700", tdp: 125, price: 36500 },
-      { id: "r5_5600", name: "AMD Ryzen 5 5600 (AM4)", socket: "AM4", tdp: 65, price: 10500 },
-      { id: "r7_5700x3d", name: "AMD Ryzen 7 5700X3D (AM4)", socket: "AM4", tdp: 105, price: 21500 },
-      { id: "r5_7500f", name: "AMD Ryzen 5 7500F (AM5)", socket: "AM5", tdp: 65, price: 15900 }
-    ],
-    motherboard: [
-      { id: "b760_ddr5", name: "Gigabyte B760M DS3H (LGA1700, DDR5)", socket: "LGA1700", ramType: "DDR5", price: 12500 },
-      { id: "h610_ddr4", name: "MSI PRO H610M-E (LGA1700, DDR4)", socket: "LGA1700", ramType: "DDR4", price: 7400 },
-      { id: "b550_ddr4", name: "MSI B550M PRO-VDH (AM4, DDR4)", socket: "AM4", ramType: "DDR4", price: 9600 },
-      { id: "b650_ddr5", name: "ASRock B650M-HDV/M.2 (AM5, DDR5)", socket: "AM5", ramType: "DDR5", price: 13800 }
-    ],
-    cooler: [
-      { id: "ak400", name: "Deepcool AK400 (до 220W)", tdp: 10, price: 3200 },
-      { id: "se214", name: "ID-COOLING SE-214-XT (до 180W)", tdp: 10, price: 1900 },
-      { id: "ls520", name: "СЖО Deepcool LS520 (водяное)", tdp: 20, price: 8900 }
-    ],
-    gpu: [
-      { id: "rtx4060ti", name: "NVIDIA GeForce RTX 4060 Ti 8GB", tdp: 160, price: 46000 },
-      { id: "rtx4060", name: "NVIDIA GeForce RTX 4060 8GB", tdp: 115, price: 33500 },
-      { id: "rx6600", name: "AMD Radeon RX 6600 8GB", tdp: 132, price: 23900 },
-      { id: "rtx4070s", name: "NVIDIA GeForce RTX 4070 Super 12GB", tdp: 220, price: 66000 },
-      { id: "nogpu", name: "Без видеокарты (встроенная графика)", tdp: 0, price: 0 }
-    ],
-    ram: [
-      { id: "ddr5_32", name: "Kingston Fury Beast 32GB (2x16) DDR5 5600", ramType: "DDR5", tdp: 10, price: 11400 },
-      { id: "ddr5_16", name: "ADATA XPG Lancer 16GB DDR5 5200", ramType: "DDR5", tdp: 8, price: 6200 },
-      { id: "ddr4_32", name: "Kingston Fury Beast 32GB (2x16) DDR4 3200", ramType: "DDR4", tdp: 8, price: 7300 },
-      { id: "ddr4_16", name: "ADATA XPG Gammix D35 16GB (2x8) DDR4 3200", ramType: "DDR4", tdp: 6, price: 4100 }
-    ],
-    ssd: [
-      { id: "nv2_1tb", name: "1TB M.2 NVMe Kingston NV2", tdp: 5, price: 7100 },
-      { id: "kc3000_1tb", name: "1TB M.2 NVMe Kingston KC3000 (быстрый)", tdp: 7, price: 9800 },
-      { id: "nv2_500", name: "500GB M.2 NVMe Kingston NV2", tdp: 5, price: 4500 }
-    ],
-    psu: [
-      { id: "pf650", name: "Deepcool PF650 650W", watts: 650, price: 5400 },
-      { id: "pk550d", name: "Deepcool PK550D 550W (80+ Bronze)", watts: 550, price: 4900 },
-      { id: "dq750", name: "Deepcool DQ750-M-V2L 750W (80+ Gold)", watts: 750, price: 9500 }
-    ],
-    pcCase: [
-      { id: "air100", name: "Montech AIR 100 ARGB Black", price: 6200 },
-      { id: "cc560", name: "Deepcool CC560 Black", price: 5500 },
-      { id: "aquarium", name: "Аквариум Ginzzu V400 Black (стекло)", price: 6900 }
-    ]
-  };
-
-  // =========================================================================
-  // 3. ФОТКИ ВАШИХ ГОТОВЫХ СБОРОК (ПОРТФОЛИО)
-  // Положите фото в ту же папку, что и index.html, и укажите их имена в image
-  // =========================================================================
-  const PORTFOLIO_BUILDS = [
-    {
-      title: "Игровой ПК в белом/чёрном стиле",
-      specs: "Core i5-13400F + RTX 4060 Ti | 108 000 ₽",
-      desc: "Аккуратный кабель-менеджмент, стресс-тесты OCCT и FurMark, настройка кривых вентиляторов.",
-      image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" // Замените на "pc1.jpg"
-    },
-    {
-      title: "Бюджетный гейминг для FullHD",
-      specs: "Ryzen 5 5600 + RX 6600 | 62 000 ₽",
-      desc: "Оптимальная сборка для CS2, Dota 2, Warzone и современных игр на высоких настройках.",
-      image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" // Замените на "pc2.jpg"
-    },
-    {
-      title: "Мощный ПК для 2K-гейминга и работы",
-      specs: "Core i7-14700KF + RTX 4070 Super | 165 000 ₽",
-      desc: "Тихая система с водяным охлаждением, андервольтинг процессора и видеокарты.",
-      image: "https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=800&q=80" // Замените на "pc3.jpg"
-    }
-  ];
-</script>
-
-<!-- ШАПКА -->
-<header>
-  <div class="nav-container">
-    <a href="#" class="logo" id="logoText"></a>
-    <nav class="nav-links">
-      <a href="#configurator">Конфигуратор</a>
-      <a href="#portfolio">Портфолио</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="header-contacts">
-      <a href="#" class="btn-sm btn-phone" id="headerPhone"></a>
-      <a href="#" target="_blank" class="btn-sm btn-wa" id="headerWa">WhatsApp</a>
-      <a href="#" target="_blank" class="btn-sm btn-avito" id="headerAvito"></a>
-    </div>
-  </div>
-</header>
-
-<!-- КОНФИГУРАТОР -->
-<main class="container" id="configurator">
-  <h1>Конфигуратор сборки ПК</h1>
-
-  <div class="config-layout">
-    <!-- Левая колонка: выбор деталей -->
-    <div class="parts-grid">
-      <div class="part-card">
-        <div class="part-header">
-          <span>Процессор (CPU)</span>
-          <span class="part-price" id="price-cpu">0 ₽</span>
-        </div>
-        <select id="select-cpu"></select>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Материнская плата</span>
-          <span class="part-price" id="price-motherboard">0 ₽</span>
-        </div>
-        <select id="select-motherboard"></select>
-        <span class="badge" id="badge-socket">Сокет: —</span>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Охлаждение (Кулер / СЖО)</span>
-          <span class="part-price" id="price-cooler">0 ₽</span>
-        </div>
-        <select id="select-cooler"></select>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Видеокарта (GPU)</span>
-          <span class="part-price" id="price-gpu">0 ₽</span>
-        </div>
-        <select id="select-gpu"></select>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Оперативная память (RAM)</span>
-          <span class="part-price" id="price-ram">0 ₽</span>
-        </div>
-        <select id="select-ram"></select>
-        <span class="badge" id="badge-ram">Тип: —</span>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Накопитель SSD</span>
-          <span class="part-price" id="price-ssd">0 ₽</span>
-        </div>
-        <select id="select-ssd"></select>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Блок питания (БП)</span>
-          <span class="part-price" id="price-psu">0 ₽</span>
-        </div>
-        <select id="select-psu"></select>
-        <span class="badge" id="badge-psu">Рекомендуется: 450W+</span>
-      </div>
-
-      <div class="part-card">
-        <div class="part-header">
-          <span>Корпус</span>
-          <span class="part-price" id="price-pcCase">0 ₽</span>
-        </div>
-        <select id="select-pcCase"></select>
+  <header>
+    <div class="container nav">
+      <div class="brand">PC-BUILD MASTER</div>
+      <nav class="nav-links">
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn" href="tel:+79913231653">+7 (991) 323-16-53</a>
+        <a class="btn btn-green" href="https://wa.me/79913231653" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-primary" href="https://www.avito.ru/brands/2ab523e169058285b48f5085296f5ccc/all/tovary_dlya_kompyutera" target="_blank" rel="noopener">Профиль на Авито ★ 5.0</a>
       </div>
     </div>
+  </header>
 
-    <!-- Правая колонка: расчёт и кнопки связи -->
-    <aside class="summary-card">
-      <div class="summary-title">Ваша сборка</div>
-      <div class="total-price" id="totalPrice">0 ₽</div>
+  <main class="container">
+    <section id="configurator">
+      <h1>КОНФИГУРАТОР СБОРКИ ПК</h1>
+      <p class="subtitle">Выберите готовый пресет под бюджет или соберите конфигурацию вручную — цены ориентировочные (Авито / розница).</p>
 
-      <div class="summary-stats">
-        <div class="stat-row">
-          <span>Примерное потребление:</span>
-          <strong id="totalWatts">~0 Вт</strong>
+      <div class="presets-bar" id="presetsBar">
+        <button type="button" class="preset-btn" data-preset="budget">Бюджет до 45 000 ₽</button>
+        <button type="button" class="preset-btn" data-preset="mid">Средний до 90 000 ₽</button>
+        <button type="button" class="preset-btn" data-preset="high">Продвинутый ~135 000 ₽</button>
+        <button type="button" class="preset-btn" data-preset="top">Топ 150 000+ ₽</button>
+      </div>
+
+      <div class="configurator-grid">
+        <div class="parts-grid" id="partsGrid"></div>
+
+        <aside class="summary-card">
+          <h3>Ваша сборка</h3>
+          <div class="total-price" id="totalPrice">0 ₽</div>
+          <div class="meta-row"><span>Примерное потребление</span><strong id="estPower">~0 Вт</strong></div>
+          <div class="meta-row"><span>Сборка и настройка Windows</span><strong>500 ₽</strong></div>
+          <div class="compat-note" id="compatNote" style="display:none;"></div>
+
+          <div class="summary-actions">
+            <a class="btn btn-green" id="waLink" href="#" target="_blank" rel="noopener">Отправить сборку в WhatsApp</a>
+            <a class="btn btn-primary" id="tgLink" href="#" target="_blank" rel="noopener">Обсудить в Telegram (@ADNem0)</a>
+            <button type="button" class="btn" id="copyAvitoBtn">Написать на Авито (скопировать сборку)</button>
+            <a class="btn" href="tel:+79913231653">Позвонить +7 (991) 323-16-53</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2>НАШИ ГОТОВЫЕ СБОРКИ (ПОРТФОЛИО)</h2>
+      <p class="subtitle">Примеры оформленных сборок — сюда позже можно добавить свои фотографии.</p>
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80" alt="Игровая сборка">
+          <div class="portfolio-body">
+            <h3>Сборка для Full HD / 2K игр</h3>
+            <p class="part-desc">Аккуратный кабель-менеджмент, стресс-тесты температур и стабильности перед выдачей.</p>
+          </div>
         </div>
-        <div class="stat-row">
-          <span>Сборка и настройка Windows:</span>
-          <strong id="assemblyCost">Бесплатно</strong>
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=900&q=80" alt="Сборка под задачи">
+          <div class="portfolio-body">
+            <h3>Сборка под работу и графику</h3>
+            <p class="part-desc">Подбор компонентов под конкретный бюджет, задачи и апгрейд на будущее.</p>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=900&q=80" alt="Сборка с подсветкой">
+          <div class="portfolio-body">
+            <h3>Сборка в продуваемом корпусе</h3>
+            <p class="part-desc">Настройка кривых вентиляторов и установка чистой ОС с нужными драйверами.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="warning-box" id="psuWarning">
-        ⚠️ Выбран слабый блок питания для этой сборки. Рекомендуем выбрать БП помощнее.
+    <section id="contacts">
+      <div class="contacts-box">
+        <div>
+          <h3>Связь и оформление заказа</h3>
+          <p class="subtitle" style="margin:0;">Телефон: +7 (991) 323-16-53 • Telegram: @ADNem0 • Сборка: 500 ₽</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="https://t.me/ADNem0" target="_blank" rel="noopener">Открыть Telegram</a>
+          <a class="btn" href="https://www.avito.ru/brands/2ab523e169058285b48f5085296f5ccc/all/tovary_dlya_kompyutera" target="_blank" rel="noopener">Перейти в Авито</a>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="action-buttons">
-        <a href="#" target="_blank" class="btn-block wa" id="btnSendWa">Отправить сборку в WhatsApp</a>
-        <a href="#" target="_blank" class="btn-block tg" id="btnSendTg">Обсудить в Telegram</a>
-        <button type="button" class="btn-block avito" id="btnSendAvito">Написать на Авито (скопировать сборку)</button>
-        <a href="#" class="btn-block call" id="btnCall">Позвонить</a>
-      </div>
-      <div class="copy-notice" id="copyNotice"></div>
-    </aside>
-  </div>
+  <div class="toast" id="toast">Сборка скопирована в буфер обмена!</div>
 
-  <!-- ПОРТФОЛИО -->
-  <section class="section-portfolio" id="portfolio">
-    <h2>Наши готовые сборки (Портфолио)</h2>
-    <div class="portfolio-grid" id="portfolioGrid"></div>
-  </section>
-</main>
+  <script>
+    const ASSEMBLY_FEE = 500;
 
-<footer id="contacts">
-  <p id="footerText"></p>
-</footer>
-
-<script>
-  // Форматирование цены
-  const formatPrice = (num) => num.toLocaleString("ru-RU") + " ₽";
-
-  // Инициализация контактов из SITE_CONFIG
-  document.getElementById("logoText").innerHTML = `${SITE_CONFIG.brandName} <span>${SITE_CONFIG.brandAccent}</span>`;
-  document.getElementById("headerPhone").textContent = "📞 " + SITE_CONFIG.phoneDisplay;
-  document.getElementById("headerPhone").href = "tel:" + SITE_CONFIG.phoneRaw;
-  document.getElementById("headerWa").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
-  document.getElementById("headerAvito").textContent = `Профиль на Авито ★ ${SITE_CONFIG.avitoRating}`;
-  document.getElementById("headerAvito").href = SITE_CONFIG.avitoUrl;
-  document.getElementById("btnCall").textContent = "📞 Позвонить " + SITE_CONFIG.phoneDisplay;
-  document.getElementById("btnCall").href = "tel:" + SITE_CONFIG.phoneRaw;
-  document.getElementById("assemblyCost").textContent = SITE_CONFIG.assemblyCostText;
-  document.getElementById("footerText").textContent = `${SITE_CONFIG.brandName} ${SITE_CONFIG.brandAccent} • Сборка ПК на заказ • Тел: ${SITE_CONFIG.phoneDisplay}`;
-
-  // Ссылки на селекты
-  const selects = {
-    cpu: document.getElementById("select-cpu"),
-    motherboard: document.getElementById("select-motherboard"),
-    cooler: document.getElementById("select-cooler"),
-    gpu: document.getElementById("select-gpu"),
-    ram: document.getElementById("select-ram"),
-    ssd: document.getElementById("select-ssd"),
-    psu: document.getElementById("select-psu"),
-    pcCase: document.getElementById("select-pcCase")
-  };
-
-  function fillSelect(selectEl, items, currentId = null) {
-    selectEl.innerHTML = "";
-    items.forEach(item => {
-      const opt = document.createElement("option");
-      opt.value = item.id;
-      opt.textContent = `${item.name} — ${formatPrice(item.price)}`;
-      selectEl.appendChild(opt);
-    });
-    if (currentId && items.some(i => i.id === currentId)) {
-      selectEl.value = currentId;
-    }
-  }
-
-  // Первичное заполнение списков
-  fillSelect(selects.cpu, PC_PARTS.cpu);
-  fillSelect(selects.cooler, PC_PARTS.cooler);
-  fillSelect(selects.gpu, PC_PARTS.gpu);
-  fillSelect(selects.ssd, PC_PARTS.ssd);
-  fillSelect(selects.psu, PC_PARTS.psu);
-  fillSelect(selects.pcCase, PC_PARTS.pcCase);
-
-  function updateCompatibleParts() {
-    const selectedCpu = PC_PARTS.cpu.find(c => c.id === selects.cpu.value);
-    const compatibleMobos = PC_PARTS.motherboard.filter(m => m.socket === selectedCpu.socket);
-    fillSelect(selects.motherboard, compatibleMobos, selects.motherboard.value);
-
-    const selectedMobo = PC_PARTS.motherboard.find(m => m.id === selects.motherboard.value);
-    const compatibleRam = PC_PARTS.ram.filter(r => r.ramType === selectedMobo.ramType);
-    fillSelect(selects.ram, compatibleRam, selects.ram.value);
-
-    document.getElementById("badge-socket").textContent = `Совместимо: ${selectedCpu.socket}`;
-    document.getElementById("badge-ram").textContent = `Поддержка: ${selectedMobo.ramType}`;
-  }
-
-  function calculateTotal() {
-    updateCompatibleParts();
-
-    const chosen = {
-      cpu: PC_PARTS.cpu.find(i => i.id === selects.cpu.value),
-      motherboard: PC_PARTS.motherboard.find(i => i.id === selects.motherboard.value),
-      cooler: PC_PARTS.cooler.find(i => i.id === selects.cooler.value),
-      gpu: PC_PARTS.gpu.find(i => i.id === selects.gpu.value),
-      ram: PC_PARTS.ram.find(i => i.id === selects.ram.value),
-      ssd: PC_PARTS.ssd.find(i => i.id === selects.ssd.value),
-      psu: PC_PARTS.psu.find(i => i.id === selects.psu.value),
-      pcCase: PC_PARTS.pcCase.find(i => i.id === selects.pcCase.value)
+    const PC_PARTS = {
+      cpu: [
+        { id: "r5-5500", name: "AMD Ryzen 5 5500 (AM4)", price: 6800, socket: "AM4", tdp: 65, desc: "Бюджетный 6-ядерник для недорогих игровых сборок" },
+        { id: "r5-5600", name: "AMD Ryzen 5 5600 (AM4)", price: 9500, socket: "AM4", tdp: 65, desc: "Популярный процессор на AM4 с большим кэшем L3" },
+        { id: "r7-5700x3d", name: "AMD Ryzen 7 5700X3D (AM4)", price: 19500, socket: "AM4", tdp: 105, desc: "Сильный игровой апгрейд на платформе AM4" },
+        { id: "i3-12100f", name: "Intel Core i3-12100F (LGA1700)", price: 6200, socket: "LGA1700", tdp: 58, desc: "4 быстрых ядра для бюджетных игровых и рабочих ПК" },
+        { id: "i5-12400f", name: "Intel Core i5-12400F (LGA1700)", price: 8500, socket: "LGA1700", tdp: 65, desc: "6 ядер / 12 потоков — надёжная база под DDR4 или DDR5" },
+        { id: "i5-13400f", name: "Intel Core i5-13400F (LGA1700)", price: 14500, socket: "LGA1700", tdp: 65, desc: "10 ядер / 16 потоков для игр и многозадачности" },
+        { id: "i5-14600kf", name: "Intel Core i5-14600KF (LGA1700)", price: 21500, socket: "LGA1700", tdp: 125, desc: "14 ядер / 20 потоков для высоких FPS и нагрузок" },
+        { id: "i7-14700f", name: "Intel Core i7-14700F (LGA1700)", price: 32000, socket: "LGA1700", tdp: 65, desc: "20 ядер — под монтаж, рендер и мощные видеокарты" },
+        { id: "i9-14900kf", name: "Intel Core i9-14900KF (LGA1700)", price: 46000, socket: "LGA1700", tdp: 125, desc: "Флагман LGA1700 для тяжёлых рабочих задач" },
+        { id: "r5-7500f", name: "AMD Ryzen 5 7500F (AM5)", price: 11500, socket: "AM5", tdp: 65, desc: "6 ядер / 12 потоков на AM5 с поддержкой DDR5" },
+        { id: "r5-7600", name: "AMD Ryzen 5 7600 (AM5)", price: 16500, socket: "AM5", tdp: 65, desc: "Свежий процессор AM5 со встроенной графикой" },
+        { id: "r7-7700", name: "AMD Ryzen 7 7700 (AM5)", price: 23000, socket: "AM5", tdp: 65, desc: "8 ядер / 16 потоков с низким теплопакетом" },
+        { id: "r7-7800x3d", name: "AMD Ryzen 7 7800X3D (AM5)", price: 29500, socket: "AM5", tdp: 120, desc: "3D V-Cache — один из лучших игровых чипов" },
+        { id: "r7-9800x3d", name: "AMD Ryzen 7 9800X3D (AM5)", price: 36000, socket: "AM5", tdp: 120, desc: "Топовый игровой процессор с 3D V-Cache" },
+        { id: "r9-9950x", name: "AMD Ryzen 9 9950X (AM5)", price: 54000, socket: "AM5", tdp: 170, desc: "16 ядер / 32 потока для экстремальных нагрузок" }
+      ],
+      motherboard: [
+        { id: "a520m-k", name: "Gigabyte A520M K V2 (AM4, DDR4)", price: 5200, socket: "AM4", ram: "DDR4", desc: "Бюджетная плата AM4 под базовые сборки" },
+        { id: "b550m-a-pro", name: "MSI B550M PRO-VDH / A-PRO (AM4, DDR4)", price: 8200, socket: "AM4", ram: "DDR4", desc: "Популярная плата под Ryzen 5000 и DDR4" },
+        { id: "b550m-ds3h", name: "Gigabyte B550M DS3H (AM4, DDR4)", price: 8600, socket: "AM4", ram: "DDR4", desc: "Практичная плата micro-ATX на B550" },
+        { id: "b550-gaming-x", name: "Gigabyte B550 Gaming X V2 (AM4, DDR4)", price: 10800, socket: "AM4", ram: "DDR4", desc: "Полноразмерная ATX-плата на чипсете B550" },
+        { id: "b550-tomahawk", name: "MSI MAG B550 TOMAHAWK (AM4, DDR4)", price: 13500, socket: "AM4", ram: "DDR4", desc: "Усиленное питание VRM для старших чипов AM4" },
+        { id: "h610m-e-ddr4", name: "ASUS PRIME H610M-E D4 (LGA1700, DDR4)", price: 6800, socket: "LGA1700", ram: "DDR4", desc: "Доступная плата LGA1700 под i3 / i5 без разгона" },
+        { id: "b760m-p-ddr4", name: "MSI PRO B760M-P DDR4 (LGA1700)", price: 10200, socket: "LGA1700", ram: "DDR4", desc: "Недорогая плата B760 под память DDR4" },
+        { id: "b760m-a-wifi-ddr4", name: "MSI PRO B760M-A WIFI DDR4 (LGA1700)", price: 12900, socket: "LGA1700", ram: "DDR4", desc: "B760 DDR4 со встроенным Wi-Fi и хорошим охлаждением VRM" },
+        { id: "b760m-ds3h-ddr5", name: "Gigabyte B760M DS3H DDR5 (LGA1700)", price: 12500, socket: "LGA1700", ram: "DDR5", desc: "Micro-ATX плата LGA1700 с поддержкой DDR5" },
+        { id: "b760-gaming-plus-ddr5", name: "MSI B760 GAMING PLUS WIFI DDR5 (LGA1700)", price: 16800, socket: "LGA1700", ram: "DDR5", desc: "ATX-плата B760 с DDR5 и Wi-Fi" },
+        { id: "z790-gaming-x", name: "Gigabyte Z790 Gaming X AX (LGA1700, DDR5)", price: 22500, socket: "LGA1700", ram: "DDR5", desc: "Плата под K-процессоры, Wi-Fi и быструю DDR5" },
+        { id: "z790-tomahawk-wifi", name: "MSI MAG Z790 TOMAHAWK WIFI (LGA1700, DDR5)", price: 26500, socket: "LGA1700", ram: "DDR5", desc: "Надёжная плата Z790 под мощные связки LGA1700" },
+        { id: "a620m-hdv-m2", name: "ASRock A620M-HDV/M.2+ (AM5, DDR5)", price: 8900, socket: "AM5", ram: "DDR5", desc: "Доступный вход в платформу AM5 и DDR5" },
+        { id: "b650m-p-am5", name: "MSI PRO B650M-P (AM5, DDR5)", price: 12000, socket: "AM5", ram: "DDR5", desc: "Базовый вариант AM5 под DDR5" },
+        { id: "b650m-hdv-m2", name: "ASRock B650M-HDV/M.2 (AM5, DDR5)", price: 13200, socket: "AM5", ram: "DDR5", desc: "Популярная плата AM5 с хорошим питанием под 6-8 ядер" },
+        { id: "b650-gaming-plus-wifi", name: "MSI B650 Gaming Plus WiFi (AM5, DDR5)", price: 18500, socket: "AM5", ram: "DDR5", desc: "Удобный формат ATX, Wi-Fi и достойный VRM" },
+        { id: "b650-eagle-ax", name: "Gigabyte B650 EAGLE AX (AM5, DDR5)", price: 17500, socket: "AM5", ram: "DDR5", desc: "Плата AM5 ATX с Wi-Fi и несколькими слотами M.2" },
+        { id: "b850-aorus-elite-wifi", name: "Gigabyte B850 AORUS ELITE WIFI (AM5, DDR5)", price: 24500, socket: "AM5", ram: "DDR5", desc: "Продвинутая плата AM5 под Ryzen 7000/9000" },
+        { id: "x870-aorus-elite-wifi7", name: "Gigabyte X870 AORUS ELITE WIFI7 (AM5, DDR5)", price: 32000, socket: "AM5", ram: "DDR5", desc: "Топовый чипсет AM5 с Wi-Fi 7 и расширенным оснащением" }
+      ],
+      cooler: [
+        { id: "ag200", name: "Deepcool AG200 (до 100W)", price: 1050, tdpMax: 100, desc: "Бюджетный кулер для холодных процессоров" },
+        { id: "ag300", name: "Deepcool AG300 (до 150W)", price: 1350, tdpMax: 150, desc: "Компактная башня под процессоры 65W" },
+        { id: "ag400", name: "Deepcool AG400 (до 220W)", price: 1800, tdpMax: 220, desc: "Практичная башня с 4 теплотрубками" },
+        { id: "ak400", name: "Deepcool AK400 (до 220W)", price: 2500, tdpMax: 220, desc: "Тихий кулер в аккуратном кожухе" },
+        { id: "ak400-digital", name: "Deepcool AK400 Digital SE (до 220W)", price: 3600, tdpMax: 220, desc: "С цифровым индикатором температуры CPU" },
+        { id: "ak620", name: "Deepcool AK620 (до 260W)", price: 5600, tdpMax: 260, desc: "Двухбашенный кулер под горячие процессоры" },
+        { id: "aio-240", name: "СЖО 240mm ARGB (до 250W)", price: 6500, tdpMax: 250, desc: "Водяное охлаждение для аккуратного вида и нагрузок" },
+        { id: "aio-360", name: "СЖО 360mm ARGB (до 320W)", price: 9800, tdpMax: 320, desc: "Трёхсекционная водянка для горячих i7/i9 и Ryzen 9" }
+      ],
+      gpu: [
+        { id: "rtx-2060-6gb", name: "GeForce RTX 2060 6GB", price: 16500, tdp: 160, desc: "Вход в RTX и DLSS для базового Full HD" },
+        { id: "rtx-2060-super-8gb", name: "GeForce RTX 2060 SUPER 8GB", price: 19500, tdp: 175, desc: "8 ГБ видеопамяти и уровень близкий к RTX 3060 в ряде игр" },
+        { id: "rtx-2070-super-8gb", name: "GeForce RTX 2070 SUPER 8GB", price: 22500, tdp: 215, desc: "Бодрый Full HD / начальный 1440p на вторичном рынке" },
+        { id: "rtx-2080-ti-11gb", name: "GeForce RTX 2080 Ti 11GB", price: 32000, tdp: 250, desc: "11 ГБ памяти и высокая производительность на вторичке" },
+        { id: "rtx-3050-8gb", name: "GeForce RTX 3050 8GB", price: 21000, tdp: 130, desc: "Недорогая карта с поддержкой DLSS для лёгких/средних игр" },
+        { id: "rtx-3060-12gb", name: "GeForce RTX 3060 12GB", price: 28000, tdp: 170, desc: "12 ГБ видеопамяти для Full HD и графики" },
+        { id: "rtx-3060-ti-8gb", name: "GeForce RTX 3060 Ti 8GB", price: 33000, tdp: 200, desc: "Высокая производительность в 1080p" },
+        { id: "rtx-3070-8gb", name: "GeForce RTX 3070 8GB", price: 36500, tdp: 220, desc: "Уверенный 1080p Ultra и базовый 1440p" },
+        { id: "rtx-3070-ti-8gb", name: "GeForce RTX 3070 Ti 8GB", price: 40000, tdp: 290, desc: "Мощная карта прошлого поколения на памяти GDDR6X" },
+        { id: "rtx-3080-10gb", name: "GeForce RTX 3080 10GB", price: 48000, tdp: 320, desc: "Высокий FPS в 1440p" },
+        { id: "rtx-4060-8gb", name: "GeForce RTX 4060 8GB", price: 41000, tdp: 115, desc: "Холодная карта с DLSS 3 для Full HD" },
+        { id: "rtx-4060-ti-8gb", name: "GeForce RTX 4060 Ti 8GB", price: 48000, tdp: 160, desc: "Быстрее базовой 4060 в 1080p" },
+        { id: "rtx-4060-ti-16gb", name: "GeForce RTX 4060 Ti 16GB", price: 56000, tdp: 165, desc: "16 ГБ видеопамяти под текстуры, ИИ и работу с графикой" },
+        { id: "rtx-4070-12gb", name: "GeForce RTX 4070 12GB", price: 72000, tdp: 200, desc: "Сбалансированная карта под 1440p с низким потреблением" },
+        { id: "rtx-4070-super-12gb", name: "GeForce RTX 4070 SUPER 12GB", price: 82000, tdp: 220, desc: "Высокий FPS в 1440p и трассировке лучей" },
+        { id: "rtx-4070-ti-super-16gb", name: "GeForce RTX 4070 Ti SUPER 16GB", price: 112000, tdp: 285, desc: "16 ГБ памяти под 2K/4K и тяжёлые задачи" },
+        { id: "rtx-4080-super-16gb", name: "GeForce RTX 4080 SUPER 16GB", price: 135000, tdp: 320, desc: "Предтоповая карта для 4K и графики" },
+        { id: "rtx-4090-24gb", name: "GeForce RTX 4090 24GB", price: 215000, tdp: 450, desc: "Флагман для 4K, рендера и ИИ" },
+        { id: "rx-6600-8gb", name: "Radeon RX 6600 8GB", price: 21000, tdp: 132, desc: "Доступный вариант для комфортного Full HD" },
+        { id: "rx-6700-xt-12gb", name: "Radeon RX 6700 XT 12GB", price: 32000, tdp: 230, desc: "12 ГБ памяти и отличный баланс для 1080p/1440p" },
+        { id: "rx-7600-8gb", name: "Radeon RX 7600 8GB", price: 29500, tdp: 165, desc: "Уверенный Full HD в современных играх" },
+        { id: "rx-7700-xt-12gb", name: "Radeon RX 7700 XT 12GB", price: 49000, tdp: 245, desc: "Хороший выбор под 1080p Ultra и 1440p" },
+        { id: "rx-7800-xt-16gb", name: "Radeon RX 7800 XT 16GB", price: 56000, tdp: 263, desc: "16 ГБ памяти для комфортного 1440p" },
+        { id: "rx-7900-xt-20gb", name: "Radeon RX 7900 XT 20GB", price: 89000, tdp: 315, desc: "20 ГБ видеопамяти для высоких настроек в 1440p/4K" },
+        { id: "rx-7900-xtx-24gb", name: "Radeon RX 7900 XTX 24GB", price: 125000, tdp: 355, desc: "Флагман AMD с 24 ГБ памяти" }
+      ],
+      ram: [
+        { id: "ddr4-16-3200", name: "16GB (2x8) DDR4 3200MHz", price: 4500, type: "DDR4", desc: "Базовый объём для игр и учёбы на DDR4" },
+        { id: "ddr4-32-3200", name: "32GB (2x16) DDR4 3200MHz", price: 8500, type: "DDR4", desc: "32 ГБ двумя планками для платформы DDR4" },
+        { id: "ddr4-32-3600", name: "32GB (2x16) DDR4 3600MHz", price: 9500, type: "DDR4", desc: "Быстрая DDR4 для сборок на AM4 и LGA1700" },
+        { id: "ddr4-64-3200", name: "64GB (2x32) DDR4 3200MHz", price: 16500, type: "DDR4", desc: "Большой объём DDR4 для монтажа и виртуализации" },
+        { id: "ddr5-16-5200", name: "16GB (2x8) DDR5 5200MHz", price: 12500, type: "DDR5", desc: "Базовый набор DDR5 для экономии бюджета" },
+        { id: "ddr5-32-5600", name: "32GB (2x16) DDR5 5600MHz", price: 26000, type: "DDR5", desc: "32 ГБ двумя планками для сборок на DDR5" },
+        { id: "ddr5-32-6000", name: "32GB (2x16) DDR5 6000MHz CL30", price: 36000, type: "DDR5", desc: "Оптимальная частота и тайминги под AM5/LGA1700" },
+        { id: "ddr5-64-6000", name: "64GB (2x32) DDR5 6000MHz", price: 58000, type: "DDR5", desc: "64 ГБ DDR5 для тяжёлых рабочих станций" }
+      ],
+      ssd: [
+        { id: "nvme-500gb", name: "500GB M.2 NVMe", price: 4500, desc: "Под систему и пару основных игр" },
+        { id: "nvme-1tb", name: "1TB M.2 NVMe PCIe 4.0", price: 8800, desc: "Популярный объём для игрового ПК" },
+        { id: "nvme-1tb-pro", name: "1TB M.2 NVMe с DRAM-буфером", price: 12500, desc: "Быстрый накопитель под монтаж и тяжёлые нагрузки" },
+        { id: "nvme-2tb", name: "2TB M.2 NVMe PCIe 4.0", price: 16500, desc: "Большой объём под библиотеку игр" },
+        { id: "nvme-4tb", name: "4TB M.2 NVMe PCIe 4.0", price: 32000, desc: "Максимальный объём под большие архивы и игры" }
+      ],
+      psu: [
+        { id: "pf550", name: "Deepcool PF550 550W", price: 3600, watts: 550, desc: "Под бюджетные игровые сборки" },
+        { id: "pf650", name: "Deepcool PF650 650W", price: 4300, watts: 650, desc: "Популярный базовый БП под средний сегмент" },
+        { id: "pk650d", name: "Deepcool PK650D 650W (80+ Bronze)", price: 5100, watts: 650, desc: "Надёжный бронзовый БП" },
+        { id: "pn650m", name: "Deepcool PN650M 650W (80+ Gold)", price: 7800, watts: 650, desc: "Модульные кабели и сертификат Gold" },
+        { id: "pq750g", name: "Deepcool PQ750G 750W (80+ Gold)", price: 8400, watts: 750, desc: "С запасом под мощные видеокарты" },
+        { id: "psu-850w-gold", name: "БП 850W 80+ Gold (модульный)", price: 10800, watts: 850, desc: "Под топовые связки и апгрейд" },
+        { id: "psu-1000w-platinum", name: "БП 1000W+ 80+ Gold / ATX 3.0", price: 15500, watts: 1000, desc: "Под флагманские видеокарты уровня RTX 4080/4090" }
+      ],
+      case: [
+        { id: "budget-mesh", name: "Компактный корпус mATX Mesh", price: 3500, desc: "Продуваемая передняя панель для недорогих ПК" },
+        { id: "air-100-argb", name: "Montech AIR 100 ARGB (mATX)", price: 4900, desc: "Сетчатый фронт и встроенные ARGB-вентиляторы" },
+        { id: "mesh-atx", name: "Корпус ATX Mesh (3–4 вентилятора)", price: 5800, desc: "Под стандартные платы ATX и длинные видеокарты" },
+        { id: "aquarium-case", name: "Панорамный корпус («аквариум»)", price: 7000, desc: "Стекло спереди и сбоку для эффектного вида" },
+        { id: "white-build-case", name: "Белый корпус с ARGB-вентиляторами", price: 7500, desc: "Под белые сборки" },
+        { id: "premium-fulltower", name: "Премиальный корпус под СЖО 360mm и топ-GPU", price: 12500, desc: "Просторный корпус под флагманские сборки" }
+      ]
     };
 
-    // Обновляем цены на карточках
-    Object.keys(chosen).forEach(key => {
-      document.getElementById(`price-${key}`).textContent = formatPrice(chosen[key].price);
-    });
+    const PRESETS = {
+      budget: {
+        cpu: "r5-5500",
+        motherboard: "a520m-k",
+        cooler: "ag200",
+        gpu: "rtx-2060-6gb",
+        ram: "ddr4-16-3200",
+        ssd: "nvme-500gb",
+        psu: "pf550",
+        case: "budget-mesh"
+      },
+      mid: {
+        cpu: "i5-12400f",
+        motherboard: "b760m-p-ddr4",
+        cooler: "ag400",
+        gpu: "rtx-4060-8gb",
+        ram: "ddr4-32-3200",
+        ssd: "nvme-1tb",
+        psu: "pk650d",
+        case: "air-100-argb"
+      },
+      high: {
+        cpu: "r5-7500f",
+        motherboard: "b650m-hdv-m2",
+        cooler: "ak400",
+        gpu: "rtx-4070-12gb",
+        ram: "ddr5-32-5600",
+        ssd: "nvme-1tb",
+        psu: "pq750g",
+        case: "mesh-atx"
+      },
+      top: {
+        cpu: "r7-7800x3d",
+        motherboard: "b850-aorus-elite-wifi",
+        cooler: "aio-360",
+        gpu: "rtx-4080-super-16gb",
+        ram: "ddr5-32-6000",
+        ssd: "nvme-2tb",
+        psu: "psu-1000w-platinum",
+        case: "premium-fulltower"
+      }
+    };
 
-    // Общая цена
-    const total = Object.values(chosen).reduce((sum, item) => sum + item.price, 0);
-    document.getElementById("totalPrice").textContent = formatPrice(total);
+    const LABELS = {
+      cpu: "Процессор (CPU)",
+      motherboard: "Материнская плата",
+      cooler: "Охлаждение",
+      gpu: "Видеокарта (GPU)",
+      ram: "Оперативная память (RAM)",
+      ssd: "Накопитель SSD",
+      psu: "Блок питания (БП)",
+      case: "Корпус"
+    };
 
-    // Мощность
-    const watts = (chosen.cpu.tdp || 0) + (chosen.gpu.tdp || 0) + (chosen.cooler.tdp || 0) + (chosen.ram.tdp || 0) + (chosen.ssd.tdp || 0) + 45;
-    const recWatts = Math.ceil((watts * 1.35) / 50) * 50;
-    document.getElementById("totalWatts").textContent = `~${watts} Вт`;
-    document.getElementById("badge-psu").textContent = `Рекомендуемая мощность: ${recWatts}W+`;
+    const state = { ...PRESETS.mid };
 
-    const warningEl = document.getElementById("psuWarning");
-    warningEl.style.display = chosen.psu.watts < recWatts ? "block" : "none";
+    function formatRub(num) {
+      return num.toLocaleString("ru-RU") + " ₽";
+    }
 
-    // Текст сообщения для мессенджеров
-    const buildText =
-`Здравствуйте! Хочу заказать сборку ПК:
-• Процессор: ${chosen.cpu.name}
-• Мат. плата: ${chosen.motherboard.name}
-• Охлаждение: ${chosen.cooler.name}
-• Видеокарта: ${chosen.gpu.name}
-• ОЗУ: ${chosen.ram.name}
-• SSD: ${chosen.ssd.name}
-• Блок питания: ${chosen.psu.name}
-• Корпус: ${chosen.pcCase.name}
-Итого: ${formatPrice(total)}`;
+    function getSelectedPart(category) {
+      return PC_PARTS[category].find(item => item.id === state[category]) || PC_PARTS[category][0];
+    }
 
-    const encodedText = encodeURIComponent(buildText);
-    document.getElementById("btnSendWa").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodedText}`;
-    document.getElementById("btnSendTg").href = `https://t.me/${SITE_CONFIG.telegramUsername}?text=${encodedText}`;
+    function renderParts() {
+      const grid = document.getElementById("partsGrid");
+      grid.innerHTML = "";
 
-    // Кнопка Авито: копирует сборку в буфер и открывает профиль
-    document.getElementById("btnSendAvito").onclick = () => {
-      navigator.clipboard.writeText(buildText).then(() => {
-        document.getElementById("copyNotice").textContent = "✓ Список сборки скопирован! Вставьте его в чат на Авито.";
-        window.open(SITE_CONFIG.avitoUrl, "_blank");
+      Object.keys(PC_PARTS).forEach(category => {
+        const selected = getSelectedPart(category);
+        const card = document.createElement("div");
+        card.className = "part-card";
+
+        const optionsHtml = PC_PARTS[category].map(item =>
+          `<option value="${item.id}" ${item.id === state[category] ? "selected" : ""}>${item.name} — ${formatRub(item.price)}</option>`
+        ).join("");
+
+        const badgeText = itemBadge(selected);
+
+        card.innerHTML = `
+          <div class="part-top">
+            <span>${LABELS[category]}</span>
+            <span class="part-price">${formatRub(selected.price)}</span>
+          </div>
+          <select data-cat="${category}">${optionsHtml}</select>
+          <div class="part-desc">${selected.desc}</div>
+          ${badgeText ? `<span class="badge">${badgeText}</span>` : ""}
+        `;
+
+        card.querySelector("select").addEventListener("change", (e) => {
+          state[category] = e.target.value;
+          renderParts();
+          updateSummary();
+        });
+
+        grid.appendChild(card);
       });
-    };
-  }
+    }
 
-  // Слушаем изменения во всех списках
-  Object.values(selects).forEach(sel => sel.addEventListener("change", calculateTotal));
-  calculateTotal();
+    function itemBadge(item) {
+      if (item.socket && item.ram) return `${item.socket} • ${item.ram}`;
+      if (item.socket) return `Сокет ${item.socket}`;
+      if (item.type) return `Память ${item.type}`;
+      if (item.watts) return `${item.watts}W`;
+      return "";
+    }
 
-  // Отрисовка портфолио
-  const portfolioGrid = document.getElementById("portfolioGrid");
-  PORTFOLIO_BUILDS.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "build-card";
-    card.innerHTML = `
-      <img src="${item.image}" alt="${item.title}" class="build-img">
-      <div class="build-info">
-        <div class="build-title">${item.title}</div>
-        <div class="build-specs">${item.specs}</div>
-        <div class="build-desc">${item.desc}</div>
-      </div>
-    `;
-    portfolioGrid.appendChild(card);
-  });
-</script>
+    function buildSummaryText() {
+      const lines = Object.keys(PC_PARTS).map(cat => {
+        const p = getSelectedPart(cat);
+        return `• ${LABELS[cat]}: ${p.name} (${formatRub(p.price)})`;
+      });
+      const partsSum = Object.keys(PC_PARTS).reduce((acc, cat) => acc + getSelectedPart(cat).price, 0);
+      const total = partsSum + ASSEMBLY_FEE;
+      return `Здравствуйте! Хочу обсудить сборку ПК:\n\n${lines.join("\n")}\n• Сборка и настройка Windows: ${formatRub(ASSEMBLY_FEE)}\n\nИтого ориентировочно: ${formatRub(total)}`;
+    }
 
+    function updateSummary() {
+      const cpu = getSelectedPart("cpu");
+      const mobo = getSelectedPart("motherboard");
+      const cooler = getSelectedPart("cooler");
+      const gpu = getSelectedPart("gpu");
+      const ram = getSelectedPart("ram");
+      const ssd = getSelectedPart("ssd");
+      const psu = getSelectedPart("psu");
+      const pcCase = getSelectedPart("case");
+
+      const partsSum = cpu.price + mobo.price + cooler.price + gpu.price + ram.price + ssd.price + psu.price + pcCase.price;
+      const total = partsSum + ASSEMBLY_FEE;
+
+      document.getElementById("totalPrice").textContent = formatRub(total);
+
+      const estWatts = (cpu.tdp || 65) + (gpu.tdp || 150) + 65;
+      document.getElementById("estPower").textContent = `~${estWatts} Вт`;
+
+      const warnings = [];
+      if (cpu.socket && mobo.socket && cpu.socket !== mobo.socket) {
+        warnings.push(`Сокет процессора (${cpu.socket}) не совпадает с платой (${mobo.socket}).`);
+      }
+      if (mobo.ram && ram.type && mobo.ram !== ram.type) {
+        warnings.push(`Материнская плата поддерживает ${mobo.ram}, а выбрана память ${ram.type}.`);
+      }
+      if (cooler.tdpMax && cpu.tdp && cooler.tdpMax < cpu.tdp) {
+        warnings.push(`Кулер рассчитан до ${cooler.tdpMax}W, а TDP процессора около ${cpu.tdp}W.`);
+      }
+      if (psu.watts && psu.watts < estWatts + 100) {
+        warnings.push(`Мощности БП (${psu.watts}W) может быть впритык для примерного потребления ~${estWatts}W.`);
+      }
+
+      const noteEl = document.getElementById("compatNote");
+      if (warnings.length) {
+        noteEl.style.display = "block";
+        noteEl.innerHTML = warnings.join("<br>");
+      } else {
+        noteEl.style.display = "none";
+      }
+
+      const encodedText = encodeURIComponent(buildSummaryText());
+      document.getElementById("waLink").href = `https://wa.me/79913231653?text=${encodedText}`;
+      document.getElementById("tgLink").href = `https://t.me/ADNem0?text=${encodedText}`;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        if (PRESETS[key]) {
+          Object.assign(state, PRESETS[key]);
+          renderParts();
+          updateSummary();
+        }
+      });
+    });
+
+    document.getElementById("copyAvitoBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(buildSummaryText()).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2500);
+      });
+    });
+
+    renderParts();
+    updateSummary();
+  </script>
 </body>
 </html>

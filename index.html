@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC-BUILD MASTER | Сборка ПК на заказ</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --tg: #0ea5e9;
+      --avito: #a855f7;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Шапка сайта */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    .logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 20px; font-size: 15px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .header-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-phone { background: var(--card); border: 1px solid var(--border); }
+    .btn-wa { background: var(--green); color: #052e16; }
+    .btn-avito { background: linear-gradient(135deg, #3b82f6, #9333ea); color: #fff; }
+    .btn-sm:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Основной контейнер */
+    .container { max-width: 1240px; margin: 0 auto; padding: 30px 20px 60px; }
+    h1, h2 { font-size: 24px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Сетка конфигуратора */
+    .config-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .config-layout { grid-template-columns: 1fr; }
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      .parts-grid { grid-template-columns: 1fr; }
+    }
+
+    .part-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .part-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .part-price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+    select:focus { border-color: var(--accent); }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      width: fit-content;
+    }
+
+    /* Правая панель итога */
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      position: sticky;
+      top: 84px;
+    }
+    .summary-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+    .total-price {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 12px 0;
+    }
+    .summary-stats {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .stat-row { display: flex; justify-content: space-between; }
+    .stat-row span:first-child { color: var(--muted); }
+    .warning-box {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .action-buttons { display: flex; flex-direction: column; gap: 10px; }
+    .btn-block {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: block;
+      transition: 0.2s;
+    }
+    .btn-block:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-block.wa { background: var(--green); color: #052e16; }
+    .btn-block.tg { background: var(--tg); color: #fff; }
+    .btn-block.avito { background: linear-gradient(135deg, #3b82f6, #9333ea); color: #fff; }
+    .btn-block.call { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
+
+    .copy-notice {
+      font-size: 12px;
+      color: var(--green);
+      text-align: center;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    /* Портфолио */
+    .section-portfolio { margin-top: 60px; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .build-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .build-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #0b1120;
+    }
+    .build-info { padding: 16px; }
+    .build-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .build-specs { font-size: 14px; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+    .build-desc { font-size: 13px; color: var(--muted); }
+
+    /* Подвал */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // =========================================================================
+  // 1. ВАШИ КОНТАКТЫ И НАСТРОЙКИ САЙТА (ЗАМЕНИТЕ НА СВОИ ДАННЫЕ)
+  // =========================================================================
+  const SITE_CONFIG = {
+    brandName: "PC-BUILD",
+    brandAccent: "MASTER",
+    phoneDisplay: "+7 (991) 323-16-53",   // Как номер отображается на сайте
+    phoneRaw: "+79913231653",             // Номер для звонка (без пробелов и скобок)
+    whatsappNumber: "79913231653",        // Номер WhatsApp (только цифры, начиная с 7)
+    telegramUsername: "ADNem0",    // Ваш ник в Telegram БЕЗ символа @
+    avitoUrl: "https://www.avito.ru/brands/2ab523e169058285b48f5085296f5ccc/all/tovary_dlya_kompyutera?page_from=from_item_card&iid=8578320749&sellerId=e94cfaf2c81357bd1c1eead73265a4bc",    // Вставьте прямую ссылку на ваш профиль Авито
+    avitoRating: "5.0",
+    assemblyCostText: "500 ₽"         // Стоимость сборки (например: "Бесплатно" или "3 000 ₽")
+  };
+
+  // =========================================================================
+  // 2. КОМПЛЕКТУЮЩИЕ И ЦЕНЫ (МОЖНО МЕНЯТЬ НАЗВАНИЯ, ЦЕНЫ И ДОБАВЛЯТЬ НОВЫЕ)
+  // =========================================================================
+  const PC_PARTS = {
+    cpu: [
+      { id: "i5_13400f", name: "Intel Core i5-13400F (LGA1700)", socket: "LGA1700", tdp: 65, price: 16200 },
+      { id: "i5_12400f", name: "Intel Core i5-12400F (LGA1700)", socket: "LGA1700", tdp: 65, price: 11800 },
+      { id: "i7_14700kf", name: "Intel Core i7-14700KF (LGA1700)", socket: "LGA1700", tdp: 125, price: 36500 },
+      { id: "r5_5600", name: "AMD Ryzen 5 5600 (AM4)", socket: "AM4", tdp: 65, price: 10500 },
+      { id: "r7_5700x3d", name: "AMD Ryzen 7 5700X3D (AM4)", socket: "AM4", tdp: 105, price: 21500 },
+      { id: "r5_7500f", name: "AMD Ryzen 5 7500F (AM5)", socket: "AM5", tdp: 65, price: 15900 }
+    ],
+    motherboard: [
+      { id: "b760_ddr5", name: "Gigabyte B760M DS3H (LGA1700, DDR5)", socket: "LGA1700", ramType: "DDR5", price: 12500 },
+      { id: "h610_ddr4", name: "MSI PRO H610M-E (LGA1700, DDR4)", socket: "LGA1700", ramType: "DDR4", price: 7400 },
+      { id: "b550_ddr4", name: "MSI B550M PRO-VDH (AM4, DDR4)", socket: "AM4", ramType: "DDR4", price: 9600 },
+      { id: "b650_ddr5", name: "ASRock B650M-HDV/M.2 (AM5, DDR5)", socket: "AM5", ramType: "DDR5", price: 13800 }
+    ],
+    cooler: [
+      { id: "ak400", name: "Deepcool AK400 (до 220W)", tdp: 10, price: 3200 },
+      { id: "se214", name: "ID-COOLING SE-214-XT (до 180W)", tdp: 10, price: 1900 },
+      { id: "ls520", name: "СЖО Deepcool LS520 (водяное)", tdp: 20, price: 8900 }
+    ],
+    gpu: [
+      { id: "rtx4060ti", name: "NVIDIA GeForce RTX 4060 Ti 8GB", tdp: 160, price: 46000 },
+      { id: "rtx4060", name: "NVIDIA GeForce RTX 4060 8GB", tdp: 115, price: 33500 },
+      { id: "rx6600", name: "AMD Radeon RX 6600 8GB", tdp: 132, price: 23900 },
+      { id: "rtx4070s", name: "NVIDIA GeForce RTX 4070 Super 12GB", tdp: 220, price: 66000 },
+      { id: "nogpu", name: "Без видеокарты (встроенная графика)", tdp: 0, price: 0 }
+    ],
+    ram: [
+      { id: "ddr5_32", name: "Kingston Fury Beast 32GB (2x16) DDR5 5600", ramType: "DDR5", tdp: 10, price: 11400 },
+      { id: "ddr5_16", name: "ADATA XPG Lancer 16GB DDR5 5200", ramType: "DDR5", tdp: 8, price: 6200 },
+      { id: "ddr4_32", name: "Kingston Fury Beast 32GB (2x16) DDR4 3200", ramType: "DDR4", tdp: 8, price: 7300 },
+      { id: "ddr4_16", name: "ADATA XPG Gammix D35 16GB (2x8) DDR4 3200", ramType: "DDR4", tdp: 6, price: 4100 }
+    ],
+    ssd: [
+      { id: "nv2_1tb", name: "1TB M.2 NVMe Kingston NV2", tdp: 5, price: 7100 },
+      { id: "kc3000_1tb", name: "1TB M.2 NVMe Kingston KC3000 (быстрый)", tdp: 7, price: 9800 },
+      { id: "nv2_500", name: "500GB M.2 NVMe Kingston NV2", tdp: 5, price: 4500 }
+    ],
+    psu: [
+      { id: "pf650", name: "Deepcool PF650 650W", watts: 650, price: 5400 },
+      { id: "pk550d", name: "Deepcool PK550D 550W (80+ Bronze)", watts: 550, price: 4900 },
+      { id: "dq750", name: "Deepcool DQ750-M-V2L 750W (80+ Gold)", watts: 750, price: 9500 }
+    ],
+    pcCase: [
+      { id: "air100", name: "Montech AIR 100 ARGB Black", price: 6200 },
+      { id: "cc560", name: "Deepcool CC560 Black", price: 5500 },
+      { id: "aquarium", name: "Аквариум Ginzzu V400 Black (стекло)", price: 6900 }
+    ]
+  };
+
+  // =========================================================================
+  // 3. ФОТКИ ВАШИХ ГОТОВЫХ СБОРОК (ПОРТФОЛИО)
+  // Положите фото в ту же папку, что и index.html, и укажите их имена в image
+  // =========================================================================
+  const PORTFOLIO_BUILDS = [
+    {
+      title: "Игровой ПК в белом/чёрном стиле",
+      specs: "Core i5-13400F + RTX 4060 Ti | 108 000 ₽",
+      desc: "Аккуратный кабель-менеджмент, стресс-тесты OCCT и FurMark, настройка кривых вентиляторов.",
+      image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" // Замените на "pc1.jpg"
+    },
+    {
+      title: "Бюджетный гейминг для FullHD",
+      specs: "Ryzen 5 5600 + RX 6600 | 62 000 ₽",
+      desc: "Оптимальная сборка для CS2, Dota 2, Warzone и современных игр на высоких настройках.",
+      image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" // Замените на "pc2.jpg"
+    },
+    {
+      title: "Мощный ПК для 2K-гейминга и работы",
+      specs: "Core i7-14700KF + RTX 4070 Super | 165 000 ₽",
+      desc: "Тихая система с водяным охлаждением, андервольтинг процессора и видеокарты.",
+      image: "https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=800&q=80" // Замените на "pc3.jpg"
+    }
+  ];
+</script>
+
+<!-- ШАПКА -->
+<header>
+  <div class="nav-container">
+    <a href="#" class="logo" id="logoText"></a>
+    <nav class="nav-links">
+      <a href="#configurator">Конфигуратор</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-contacts">
+      <a href="#" class="btn-sm btn-phone" id="headerPhone"></a>
+      <a href="#" target="_blank" class="btn-sm btn-wa" id="headerWa">WhatsApp</a>
+      <a href="#" target="_blank" class="btn-sm btn-avito" id="headerAvito"></a>
+    </div>
+  </div>
+</header>
+
+<!-- КОНФИГУРАТОР -->
+<main class="container" id="configurator">
+  <h1>Конфигуратор сборки ПК</h1>
+
+  <div class="config-layout">
+    <!-- Левая колонка: выбор деталей -->
+    <div class="parts-grid">
+      <div class="part-card">
+        <div class="part-header">
+          <span>Процессор (CPU)</span>
+          <span class="part-price" id="price-cpu">0 ₽</span>
+        </div>
+        <select id="select-cpu"></select>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Материнская плата</span>
+          <span class="part-price" id="price-motherboard">0 ₽</span>
+        </div>
+        <select id="select-motherboard"></select>
+        <span class="badge" id="badge-socket">Сокет: —</span>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Охлаждение (Кулер / СЖО)</span>
+          <span class="part-price" id="price-cooler">0 ₽</span>
+        </div>
+        <select id="select-cooler"></select>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Видеокарта (GPU)</span>
+          <span class="part-price" id="price-gpu">0 ₽</span>
+        </div>
+        <select id="select-gpu"></select>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Оперативная память (RAM)</span>
+          <span class="part-price" id="price-ram">0 ₽</span>
+        </div>
+        <select id="select-ram"></select>
+        <span class="badge" id="badge-ram">Тип: —</span>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Накопитель SSD</span>
+          <span class="part-price" id="price-ssd">0 ₽</span>
+        </div>
+        <select id="select-ssd"></select>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Блок питания (БП)</span>
+          <span class="part-price" id="price-psu">0 ₽</span>
+        </div>
+        <select id="select-psu"></select>
+        <span class="badge" id="badge-psu">Рекомендуется: 450W+</span>
+      </div>
+
+      <div class="part-card">
+        <div class="part-header">
+          <span>Корпус</span>
+          <span class="part-price" id="price-pcCase">0 ₽</span>
+        </div>
+        <select id="select-pcCase"></select>
+      </div>
+    </div>
+
+    <!-- Правая колонка: расчёт и кнопки связи -->
+    <aside class="summary-card">
+      <div class="summary-title">Ваша сборка</div>
+      <div class="total-price" id="totalPrice">0 ₽</div>
+
+      <div class="summary-stats">
+        <div class="stat-row">
+          <span>Примерное потребление:</span>
+          <strong id="totalWatts">~0 Вт</strong>
+        </div>
+        <div class="stat-row">
+          <span>Сборка и настройка Windows:</span>
+          <strong id="assemblyCost">Бесплатно</strong>
+        </div>
+      </div>
+
+      <div class="warning-box" id="psuWarning">
+        ⚠️ Выбран слабый блок питания для этой сборки. Рекомендуем выбрать БП помощнее.
+      </div>
+
+      <div class="action-buttons">
+        <a href="#" target="_blank" class="btn-block wa" id="btnSendWa">Отправить сборку в WhatsApp</a>
+        <a href="#" target="_blank" class="btn-block tg" id="btnSendTg">Обсудить в Telegram</a>
+        <button type="button" class="btn-block avito" id="btnSendAvito">Написать на Авито (скопировать сборку)</button>
+        <a href="#" class="btn-block call" id="btnCall">Позвонить</a>
+      </div>
+      <div class="copy-notice" id="copyNotice"></div>
+    </aside>
+  </div>
+
+  <!-- ПОРТФОЛИО -->
+  <section class="section-portfolio" id="portfolio">
+    <h2>Наши готовые сборки (Портфолио)</h2>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <p id="footerText"></p>
+</footer>
+
+<script>
+  // Форматирование цены
+  const formatPrice = (num) => num.toLocaleString("ru-RU") + " ₽";
+
+  // Инициализация контактов из SITE_CONFIG
+  document.getElementById("logoText").innerHTML = `${SITE_CONFIG.brandName} <span>${SITE_CONFIG.brandAccent}</span>`;
+  document.getElementById("headerPhone").textContent = "📞 " + SITE_CONFIG.phoneDisplay;
+  document.getElementById("headerPhone").href = "tel:" + SITE_CONFIG.phoneRaw;
+  document.getElementById("headerWa").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+  document.getElementById("headerAvito").textContent = `Профиль на Авито ★ ${SITE_CONFIG.avitoRating}`;
+  document.getElementById("headerAvito").href = SITE_CONFIG.avitoUrl;
+  document.getElementById("btnCall").textContent = "📞 Позвонить " + SITE_CONFIG.phoneDisplay;
+  document.getElementById("btnCall").href = "tel:" + SITE_CONFIG.phoneRaw;
+  document.getElementById("assemblyCost").textContent = SITE_CONFIG.assemblyCostText;
+  document.getElementById("footerText").textContent = `${SITE_CONFIG.brandName} ${SITE_CONFIG.brandAccent} • Сборка ПК на заказ • Тел: ${SITE_CONFIG.phoneDisplay}`;
+
+  // Ссылки на селекты
+  const selects = {
+    cpu: document.getElementById("select-cpu"),
+    motherboard: document.getElementById("select-motherboard"),
+    cooler: document.getElementById("select-cooler"),
+    gpu: document.getElementById("select-gpu"),
+    ram: document.getElementById("select-ram"),
+    ssd: document.getElementById("select-ssd"),
+    psu: document.getElementById("select-psu"),
+    pcCase: document.getElementById("select-pcCase")
+  };
+
+  function fillSelect(selectEl, items, currentId = null) {
+    selectEl.innerHTML = "";
+    items.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = `${item.name} — ${formatPrice(item.price)}`;
+      selectEl.appendChild(opt);
+    });
+    if (currentId && items.some(i => i.id === currentId)) {
+      selectEl.value = currentId;
+    }
+  }
+
+  // Первичное заполнение списков
+  fillSelect(selects.cpu, PC_PARTS.cpu);
+  fillSelect(selects.cooler, PC_PARTS.cooler);
+  fillSelect(selects.gpu, PC_PARTS.gpu);
+  fillSelect(selects.ssd, PC_PARTS.ssd);
+  fillSelect(selects.psu, PC_PARTS.psu);
+  fillSelect(selects.pcCase, PC_PARTS.pcCase);
+
+  function updateCompatibleParts() {
+    const selectedCpu = PC_PARTS.cpu.find(c => c.id === selects.cpu.value);
+    const compatibleMobos = PC_PARTS.motherboard.filter(m => m.socket === selectedCpu.socket);
+    fillSelect(selects.motherboard, compatibleMobos, selects.motherboard.value);
+
+    const selectedMobo = PC_PARTS.motherboard.find(m => m.id === selects.motherboard.value);
+    const compatibleRam = PC_PARTS.ram.filter(r => r.ramType === selectedMobo.ramType);
+    fillSelect(selects.ram, compatibleRam, selects.ram.value);
+
+    document.getElementById("badge-socket").textContent = `Совместимо: ${selectedCpu.socket}`;
+    document.getElementById("badge-ram").textContent = `Поддержка: ${selectedMobo.ramType}`;
+  }
+
+  function calculateTotal() {
+    updateCompatibleParts();
+
+    const chosen = {
+      cpu: PC_PARTS.cpu.find(i => i.id === selects.cpu.value),
+      motherboard: PC_PARTS.motherboard.find(i => i.id === selects.motherboard.value),
+      cooler: PC_PARTS.cooler.find(i => i.id === selects.cooler.value),
+      gpu: PC_PARTS.gpu.find(i => i.id === selects.gpu.value),
+      ram: PC_PARTS.ram.find(i => i.id === selects.ram.value),
+      ssd: PC_PARTS.ssd.find(i => i.id === selects.ssd.value),
+      psu: PC_PARTS.psu.find(i => i.id === selects.psu.value),
+      pcCase: PC_PARTS.pcCase.find(i => i.id === selects.pcCase.value)
+    };
+
+    // Обновляем цены на карточках
+    Object.keys(chosen).forEach(key => {
+      document.getElementById(`price-${key}`).textContent = formatPrice(chosen[key].price);
+    });
+
+    // Общая цена
+    const total = Object.values(chosen).reduce((sum, item) => sum + item.price, 0);
+    document.getElementById("totalPrice").textContent = formatPrice(total);
+
+    // Мощность
+    const watts = (chosen.cpu.tdp || 0) + (chosen.gpu.tdp || 0) + (chosen.cooler.tdp || 0) + (chosen.ram.tdp || 0) + (chosen.ssd.tdp || 0) + 45;
+    const recWatts = Math.ceil((watts * 1.35) / 50) * 50;
+    document.getElementById("totalWatts").textContent = `~${watts} Вт`;
+    document.getElementById("badge-psu").textContent = `Рекомендуемая мощность: ${recWatts}W+`;
+
+    const warningEl = document.getElementById("psuWarning");
+    warningEl.style.display = chosen.psu.watts < recWatts ? "block" : "none";
+
+    // Текст сообщения для мессенджеров
+    const buildText =
+`Здравствуйте! Хочу заказать сборку ПК:
+• Процессор: ${chosen.cpu.name}
+• Мат. плата: ${chosen.motherboard.name}
+• Охлаждение: ${chosen.cooler.name}
+• Видеокарта: ${chosen.gpu.name}
+• ОЗУ: ${chosen.ram.name}
+• SSD: ${chosen.ssd.name}
+• Блок питания: ${chosen.psu.name}
+• Корпус: ${chosen.pcCase.name}
+Итого: ${formatPrice(total)}`;
+
+    const encodedText = encodeURIComponent(buildText);
+    document.getElementById("btnSendWa").href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodedText}`;
+    document.getElementById("btnSendTg").href = `https://t.me/${SITE_CONFIG.telegramUsername}?text=${encodedText}`;
+
+    // Кнопка Авито: копирует сборку в буфер и открывает профиль
+    document.getElementById("btnSendAvito").onclick = () => {
+      navigator.clipboard.writeText(buildText).then(() => {
+        document.getElementById("copyNotice").textContent = "✓ Список сборки скопирован! Вставьте его в чат на Авито.";
+        window.open(SITE_CONFIG.avitoUrl, "_blank");
+      });
+    };
+  }
+
+  // Слушаем изменения во всех списках
+  Object.values(selects).forEach(sel => sel.addEventListener("change", calculateTotal));
+  calculateTotal();
+
+  // Отрисовка портфолио
+  const portfolioGrid = document.getElementById("portfolioGrid");
+  PORTFOLIO_BUILDS.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "build-card";
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.title}" class="build-img">
+      <div class="build-info">
+        <div class="build-title">${item.title}</div>
+        <div class="build-specs">${item.specs}</div>
+        <div class="build-desc">${item.desc}</div>
+      </div>
+    `;
+    portfolioGrid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
